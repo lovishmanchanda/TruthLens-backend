@@ -46,8 +46,8 @@ def calculate_trust_score(product_data, reviews_list):
         report.append(f"PRICE INFLATED: {price} is > 150% of market avg {market_avg} (-{config.PRICE_TOO_HIGH_PENALTY})")
 
     # --- 3. SENTIMENT MISMATCH CHECK ---
-    # CALCULATE SENTIMENT DYNAMICALLY
-    sentiment_score = analyze_review_sentiment(reviews_list)
+    # Use pre-computed sentiment_score from main.py (avoids duplicate calculation)
+    sentiment_score = product_data.get('sentiment_score', 2.5)
     # Logic: High Stars (4.5+) but Low Sentiment (<2.5 out of 5)
     if product_data['star_rating'] >= 4.5 and sentiment_score < 2.5:
         score -= config.SENTIMENT_MISMATCH_PENALTY

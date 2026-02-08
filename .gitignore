@@ -20,14 +20,28 @@ ENV/
 *.swp
 *.swo
 
+# --- Development & Testing Files ---
+# These are not needed for production deployment
+
 # Testing
 test_api.py
+verify_database.py
 
-# Project Docs (Optional - remove if you want to keep)
-# project.md
+# Seeding (run once, not needed in production)
+seed_data.py
+
+# Project Documentation (internal use)
+project.md
+PHASE2_IMPLEMENTATION_PLAN.md
+FRONTEND_INTEGRATION_GUIDE.md
 
 # NLTK Data (downloaded at runtime)
 nltk_data/
 
 # Logs
 *.log
+
+# Database (if using SQLite locally)
+*.db
+*.sqlite
+*.sqlite3
